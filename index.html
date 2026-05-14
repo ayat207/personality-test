@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+
+.container{
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+input, select, button{
+    width: 85%;
+    padding: 12px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+}
+
+button{
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.question{
+    text-align: left;
+    margin: 15px 0;
+}
+
+#result{
+    margin-top: 20px;
+    text-align: left;
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Persona</h1>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <div id="questions"></div>
+
+    <button onclick="analyze()">Analyze</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+"I enjoy meeting new people.",
+"I prefer working alone.",
+"I like planning everything in advance.",
+"I make decisions based on emotions.",
+"I enjoy solving difficult problems.",
+"I feel comfortable speaking in front of others.",
+"I stay calm under pressure.",
+"I take risks easily.",
+"I pay attention to small details.",
+"I enjoy learning new skills regularly.",
+"I get bored when doing repetitive tasks.",
+"I like helping other people solve problems.",
+"I trust logic more than feelings.",
+"I adapt quickly to unexpected changes.",
+"I often reflect deeply on my choices."
+];
+
+const options = `
+<option value="5">Strongly Agree</option>
+<option value="4">Agree</option>
+<option value="3">Neutral</option>
+<option value="2">Disagree</option>
+<option value="1">Strongly Disagree</option>
+`;
+
+let questionsHTML = "";
+
+for(let i = 0; i < questions.length; i++){
+    questionsHTML += `
+    <div class="question">
+        <p>${i + 1}. ${questions[i]}</p>
+        <select id="q${i + 1}">
+            ${options}
+        </select>
+    </div>
+    `;
+}
+
+document.getElementById("questions").innerHTML = questionsHTML;
+
+function analyze(){
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+
+    if(name === "" || age === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let total = 0;
+
+    for(let i = 1; i <= 15; i++){
+        total += parseInt(document.getElementById("q" + i).value);
+    }
+
+    let type = "";
+    let description = "";
+
+    if(total >= 60){
+        type = "Strategic Leader";
+        description = "You are ambitious, organized, and confident.";
+    } else if(total >= 45){
+        type = "Balanced Thinker";
+        description = "You are practical, adaptable, and thoughtful.";
+    } else {
+        type = "Creative Explorer";
+        description = "You are imaginative, curious, and open-minded.";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h2>Hello ${name}</h2>
+        <p><strong>Age:</strong> ${age}</p>
+        <p><strong>Score:</strong> ${total}/75</p>
+        <p><strong>Personality Type:</strong> ${type}</p>
+        <p><strong>Description:</strong> ${description}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
